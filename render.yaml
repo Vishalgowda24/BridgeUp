@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: bridgeup-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: BRIDGEUP_ALLOWED_ORIGINS
+        value: https://bridgeup-web.onrender.com
+      - key: BRIDGEUP_PLACEMENT_STAFF_KEY
+        generateValue: true
+
+  - type: web
+    runtime: static
+    name: bridgeup-web
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: https://bridgeup-api.onrender.com/api
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

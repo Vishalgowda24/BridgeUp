@@ -1,0 +1,13 @@
+.venv/
+**/.venv/
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+__pycache__/
+**/__pycache__/
+.pytest_cache/
+**/.pytest_cache/
+.env
+**/.env
+*.py[cod]
